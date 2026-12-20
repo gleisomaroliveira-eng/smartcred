@@ -257,6 +257,11 @@ h1,h2,h3{font-family:var(--f-title);font-weight:800;letter-spacing:-.02em;line-h
 @media (max-width:640px){.cmp th,.cmp td{padding:12px 10px;font-size:13.5px}.cmp th{letter-spacing:.04em}}
 @media (max-width:900px){.steps.three{grid-template-columns:1fr}.tick ul{justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:12px}}
 
+.veic{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.veic img{width:100%;height:auto;border-radius:20px;box-shadow:0 30px 60px -30px rgba(20,23,28,.45)}
+.veic .checklist{margin-top:26px}
+@media (max-width:900px){.veic{grid-template-columns:1fr;gap:32px}.veic img{max-width:420px;margin:0 auto}}
+
 /* Responsivo */
 @media (max-width:1060px){
   .products{grid-template-columns:repeat(2,1fr)}
