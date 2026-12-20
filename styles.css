@@ -262,6 +262,19 @@ h1,h2,h3{font-family:var(--f-title);font-weight:800;letter-spacing:-.02em;line-h
 .veic .checklist{margin-top:26px}
 @media (max-width:900px){.veic{grid-template-columns:1fr;gap:32px}.veic img{max-width:420px;margin:0 auto}}
 
+/* Veículos */
+.ph-pill{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--gold-2);padding:6px 14px;border-radius:999px}
+.page-hero .ph-pill+h1{margin-top:16px}
+.ph-trust{margin-top:22px;display:flex;gap:10px;align-items:center;font-size:14px;color:#D4E6DE}
+.ph-trust svg{width:20px;height:20px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sim .rng output{float:right;font-weight:800;color:var(--green);font-family:var(--f-title)}
+.sim input[type=range]{padding:0;border:0;accent-color:var(--green);height:28px}
+.sim-res{background:var(--mint);border-radius:12px;padding:14px 16px;display:grid;gap:2px}
+.sim-res span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.sim-res strong{font-family:var(--f-title);font-size:18px;color:var(--green-2)}
+.sim-res small{font-size:13px;color:var(--muted)}
+.split .grid-2 .card{padding:24px 22px}
+
 /* Responsivo */
 @media (max-width:1060px){
   .products{grid-template-columns:repeat(2,1fr)}
