@@ -240,6 +240,23 @@ h1,h2,h3{font-family:var(--f-title);font-weight:800;letter-spacing:-.02em;line-h
 @media (max-width:900px){.ph-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.products.four{grid-template-columns:1fr}.porta{padding:28px 22px}.sim,.calc{padding:24px 20px}.grid-2.rules{grid-template-columns:1fr}}
 
+/* Consórcios */
+.tick{background:var(--green-2);color:#fff}
+.tick ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:20px 0}
+.tick li{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600}
+.tick svg{width:20px;height:20px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mod{display:flex;flex-direction:column}
+.mod-tag{align-self:flex-start;margin:16px 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold-2);padding:4px 10px;border-radius:999px}
+.mod h3{font-size:22px}.mod p{color:var(--muted);margin-top:6px;flex:1}
+.mod .lnk{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--green)}
+.mod .lnk svg{width:16px;height:16px}
+.cmp3 td.ok{color:var(--green);font-weight:700}
+.cmp3 td{font-weight:500}.cmp3 td:first-child{font-weight:700}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+.steps.roman .step::before{content:counter(s,upper-roman)}
+@media (max-width:640px){.cmp th,.cmp td{padding:12px 10px;font-size:13.5px}.cmp th{letter-spacing:.04em}}
+@media (max-width:900px){.steps.three{grid-template-columns:1fr}.tick ul{justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:12px}}
+
 /* Responsivo */
 @media (max-width:1060px){
   .products{grid-template-columns:repeat(2,1fr)}
