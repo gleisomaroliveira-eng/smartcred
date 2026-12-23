@@ -8,8 +8,6 @@
  const current=location.pathname.split('/').pop()||'index.html';
  document.querySelectorAll('.sc-menu a,.sc-mpanel a').forEach(a=>{if(a.getAttribute('href')===current){a.classList.add('on');a.setAttribute('aria-current','page')}});
  if(current!=='index.html'&&current!=='quem-somos.html'&&current!=='privacidade.html'&&current!=='parceiros.html')drop?.classList.add('on');
- const resizeTax=()=>document.querySelectorAll('.tax-frame').forEach(box=>{const scale=Math.min(1,box.clientWidth/320);box.querySelector('iframe').style.transform='scale('+scale+')';box.style.height=(80*scale+2)+'px'});
- resizeTax();addEventListener('resize',resizeTax);
  let pixelLoaded=false,choice;try{choice=localStorage.getItem('sc_metrics')}catch{}
  function enablePixel(){if(pixelLoaded)return;pixelLoaded=true;
  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
