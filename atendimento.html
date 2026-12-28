@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="assets/favicon.png"><title>SmartCred · Atendimento</title>
+<meta name="description" content="Escolha o serviço, responda algumas perguntas e fale com um especialista SmartCred pelo WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: consultivo e seguro, como o balcão de um gerente de confiança
+   IDEA: a ficha de atendimento de agência — uma pergunta por vez, sem pressa
+   PICTURE: a própria ficha: cartões de serviço grandes e perguntas em uma coluna
+   COLOUR and TYPE: azul-marinho e dourado do logotipo SmartCred; Archivo nos títulos, Inter no texto
+   LAYOUT: coluna única de 560px, cabeçalho com logotipo, progresso fino em dourado */
+:root{color-scheme:light dark;--navy:#1a2372;--gold:#c2a375;--gold-t:light-dark(#7d6232,#c2a375);--bg:light-dark(#f4f3ef,#0f1446);--card:light-dark(#fff,#1a2372);--ink:light-dark(#141a52,#f4f3ef);--mut:light-dark(#5a5f80,#b9bcd6);--line:light-dark(#dcdbe6,#2e3784);--sel:light-dark(#fbf6ee,#232c86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#f4f3ef;padding:14px max(5vw,16px)}
+.hd{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.hd img{width:44px;height:44px;border-radius:50%}
+.hd b{font-family:Archivo,Inter,sans-serif;font-size:clamp(15px,4.4vw,18px);display:block;line-height:1.1}
+.hd span{font-size:13px;color:var(--gold);display:block;margin-top:2px}
+.bar{height:4px;background:rgba(194,163,117,.25)}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+main{max-width:560px;margin:0 auto;padding:28px max(5vw,16px) 40px}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,40px)}
+h2{font-size:clamp(24px,5.5vw,30px)}
+.lead{color:var(--mut);margin:10px 0 22px}
+.step{font-size:15px;font-weight:600;color:var(--gold-t);margin-bottom:8px}
+.svc{display:grid;gap:12px}
+.svc button{display:grid;grid-template-columns:48px 1fr;gap:4px 14px;align-items:center;text-align:left;padding:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer;font:inherit}
+.svc button svg{grid-row:span 2;width:48px;height:48px}
+.svc button b{font-size:17px}.svc button small{color:var(--mut);font-size:14px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{min-height:52px;padding:12px 16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:500;text-align:left;cursor:pointer}
+.svc button:hover,.opt:hover{border-color:var(--gold-t)}
+.opt[aria-pressed=true]{border-color:var(--gold-t);background:var(--sel)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px}.opt[aria-pressed=true]::after{content:'✓';color:var(--gold-t);font-weight:800;font-size:18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold-t);outline-offset:2px}h1:focus,h2:focus,.note:focus{outline:0}
+.help{font-size:14px;color:var(--mut);margin-top:8px}
+.note{margin-top:16px;padding:12px 14px;border-left:4px solid var(--gold);background:var(--card);border-radius:0 10px 10px 0;font-size:15px}
+label.f{display:block;font-weight:600;font-size:15px;margin-top:16px}
+input[type=text],input[type=tel]{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--mut)}
+.chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--navy)}
+.err{color:light-dark(#b3261e,#ffb4ab);font-size:14px;margin-top:8px;min-height:20px}
+.nav{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:52px;padding:12px 22px;border-radius:12px;border:2px solid var(--navy);background:var(--navy);color:#f4f3ef;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.wa{background:#1b7a43;border-color:#1b7a43;width:100%;font-size:17px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.sum{margin-top:18px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 16px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border-bottom:0}.sum span{color:var(--mut)}.sum b{text-align:right;font-weight:600;flex:0 0 44%}
+.alt{font-size:14px;color:var(--mut);margin-top:12px;text-align:center}
+footer{max-width:560px;margin:0 auto;padding:0 max(5vw,16px) 32px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header><div class="hd"><img id="logo" alt="SmartCred" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAerElEQVR42u19eZhU1bX92ufcqcaunuiJ7qaRmaZBZXBGRQXnvKiJCXHIoObFl0SjkcRMvt8zz5e8jGYwxqf+jEOMiZqIAiribBRBUGYQGqFpoIeqrvHWnc5+f1Q3EIW8jqFVEuurr76v7ld1q++6Z6+z9tr7nKb6w76CDx8HfogPIfgQoA8B+hCgDwH64D609/0vIIIgAGCAGQAIoNIRhuJ/VoBKuCgFx4XngwEhIAkgKIVAAYAmYerQJBT3Y/fPApAUcH3YDkIGRtTR6OHUVIPqBIUtEOB4SGbQ0c1vdnD7Tk7nYeqwjPcHpvcaIEFQjHQewxJ01jF0wmRqqUPEAhECNRBiBCFAoKJLnT14ZS0vXs5bdrBlwtD6B9d7N9LfSyUtBWwHmsTZx4qPHE91lfB82A4CBSGgSQgCCKzgKwQBBME0YenIFOipZer+p7i7j2Ph9xQjGas4+j1DJ1vAiDr6xsXy7GNJCmRtMCMaQshCoJDJI5VFNg8vgKkjHoZlwnFRcKAJtI2m4yZRV4o2bmfLAP+DjSApkMnj6Fa67pMyFuZMHlIiFkaugNc24tX1vHkHJzNcdMGAoaEsSs01dMQYnDCFDA2uD2aYOnSN7nhM/XaxioQAfi9gei8AkgKZAo5vo29cLJnZdlAi4yeW8R+f4/adrBR0DVIOzPeMQMEP4PqYNpa+eYkoMbRiEFAWwV2L+I4FKhZ6L0TAkIeYFMgX0dpC3/m0AFB0EYugK4Wb7lG/f5pzRYQtWAakhBB7p38pYeiIhrCpA1UJOnw02W7/fF90MWMCZQq0chOHzCGf17ShFjuej7IIXXuh0DXkbcQj2Lgd/36n6kpxeaxfCvKAMiy97v06IAiO1//WD2DqcH1kC7j8LNq8g1Zv4bAFpQ7ZVIMItotLThfNtcjbiIawdSe+dVuQzHAiiryNvhyyBeT2+7TRk0FzDU46ggpFRENYsQlPvMplEXg+hMDnzxWWMbToDO0IEgTbQWsLnTYNmTwMHQUH37tP9eURDaEvhzGNdHQrVSdAoP2egYG2wzCsHDkbsQg2d/DdT6hxzbKlFjkb45tx+gzx+2dUWWQIJ/6hDDFCoHDucWTqsB2Uh3HLH3nDNq6II1vAJ04VF51GJfY98Algu8gVUBZFeyeeeJWJ8MuH1X9dIaSE7eDMY+jJZfD8t8fmIRBiRHBcNA2jqeMoX0TYwuYdWPiyKosincMZR4vPn0N+gL4c8jYKxf0/80UQoaoM3X246R5VCszXN/EzKzgWgu2gqQZTx4mC00/wh9IIKpHrEWMoEUUqi2gITyzjTAGxMMrjuHAW5YtQCmETueIBhgADQMHB62/id0tUV4rDFoIAUmLhK3zi4VTSBEdNpCXLD0EOYoYUmHQYBQpSIp3Hq+s4ZKLgYPIoGpZAzkY0hOdfx22PKnHAAOGCg74sDB17ZivLwKYO3tKJUcPhuBjTiEQMRReCDimAAoVICE3D4PmwDGzYhp29bGgoukhESYp+BBcuVevf4kQMQXAAGSURtiDl3g9IgVwea7fyhBGUdlAZR205bdrBljEkmkgbIgLyA1TEkYjB8xENYXsXF12YOgQhmeFAERG8AOedIAyphNhf0sAAoejgrV3oTnPE+gvy3rqr32CzDFSXY/12EB06AAFQCmGLTJ0CxURIZsDcfz3rt/HuJKoSKBRxxBhMGyf+ykSmGMkMHnmBH3xW6Vo/bkIgmeEgIACCKB4hpZgOIQ4igAFNshBcUiiuP/B7En1Z3P04f/0iYka++H+fqiyCKz9K0ZC4/bH+HBWAF/TrAyLWJR9iJM0AAX5APKDfdPkX3LR4mSIhLppNwxIDKdh+T0JQCvkikhmcdyK9uJo2beeQ1Q80DXzMDwhDltgP2TQvYDtwPOgamFEeB1H/RTAjbOHxV9TSdTS2EYkYHWjseD6OHEcnToHtwNQxfTytaecIQTHKY6TJ/ljOFljQUCGkDd0cn85zOo/aCvgBGqvJ1PeSqGLEwnBdXroOns9/RUktXUfTx4lSHl9dtrfa0VwDIhDB8dDVBymHagwN1QiSEjkb27u4qYYKRTTVoqaCdveyroO534EuFGHqSEQHSOsdY7DoYNaRFLZgOyBCxu5n+pCB8c3k+tA1JDPYnWRdDpXvoQ1ZHoYgwOp2nDAZfoDyGI4cQw89x6YBBQQBFOOsY8VJh1NFHHRAEkJ1Gfygn4xWbGRdg+1g1HAaNRy2g1gIb3YglUUkNFRp/ZBN8wxTx2sbOFMgTcL1cdp0WrQUiqEUpMTXLpQnHgHHg+f/tfO4fn9wLV6O1zZy1EIqh9OmU8iE44IIr6zlktN4iCWrzDANtO/klRsRsZC3MbYRp00VuQL8AJ8/V5w8Fck07CJ0DaZ+wGcsjIoYPf8Gbv6DMnXkixjfTKccSbkCLBM7erB0vQoZh6jdwSDCn15UR7UKKVB0ccnp9Oe1VBnHnBmUTEPXIARWbkKhuH+/ggi5ApZvVC+8oUo+LAlccY4wdWQLiEdw7yvcm8ah6gcpRtjCio38zAqcNg3JLMqjuPoCsaOnv3wYNnDHAr73CWVoYOxvGqL+K4+FACCTx9Ufl5NHoy+LiIUtnXj0JRWxhrZMNrSeNDMMHXcsCNoOk+UxZAqYMhqTDkPOhmWgK4VFL6uI1a+VDpTWSQHbhevhCx8V5xyLTB6aBAnc+ojKFoaQnt8LT7oEUFcKP35AEaBJuN5fqCHF/UqaB96qARsf1J/0JrOIhenbl8qPnUSZAsAoi+LuRfzyGo6GhtyTHvKyTylB3dKJ7jTNnEyK+wvNvkJ5DN1pWr6BS1kF0d7sIQjguLBdRCzMmSGuvVBMaEE6DyKUx/GHZ3D7Yyr6j1EXK2EUMrGmnXf20tGtZOlwvH4amjqWhg8TrgfXI8/v71/QBMqiNLaJzjxGXna2mD2DNImcDdNALIT7FvOvH1Ehcwh96PeneaFUX21toasuEKOGI2/3V2+iof44yuRRdPs9w0QUZVGUDDbbgZSIhdCXw23zeeErKhrqx/0fsLsjX0TEwgUniTOOFhVxdlwUnZI3MtDdASiGH8APwICpo6QJX3gDdz+htu3mWHjIeed9A6iUYQUB8kU0DaNTp9GxbdRYTabOJW4qcYogSAEh4AfUncKrG/jxpWpNO+sSlvEP3R+0t6As4HgoOjANtNTTuCZqqkFlHCGTBKHocV+WdnTzxg7euJ1LRcdSGf697zCj92spQkngNNUQM1wfgvqjDIQggB9AKQgBy0BHNxeKwD9VEycRXA/1VXTjZcIyiBkA80C/T6nLlUCBQtjiG+/ixcvVe0w9H4g2YCkQNmHo+2+EYrBSCJnQdfA/WxswMzSJ3gzf8kcG+h2f/X4sEsLadmXp/2RtwHui7KFn1XknioYqeME7PB2CUvj906rgIGS8bx3l2ru+PCICQERcohD1bu5xRRyfPYuGV5PjgsRfzHSKoWt4YzOv2MiHUqc9EQlBvh+4ru/7isEE0jRhGJqmCaWYBw1UyXK/9wlUJdjfX/+CYuzohiYPHQ4SglzXzxfcyoroyJbqqoqIYUjXDbp7cts6kslkPhazSjAN/pz3PRkcyDNlIGxCyveNgP42gISgfN6tryv71ueOP/XksfW1ZZalCSLFbBe97R19jy5cfesdL2QyxVBIHzxG0fBfc5SV+ruGDzMrVapjshDiXeS3gxWKQlCh4E4cX3/P7Zc0NVW6juO6vq5LIUgF7PmBaWi6ab2xettFn/tNZ2fasrR3YkREpRaDt4XhgY7v4SMQ7amIDSaEiSCEyGTsM2e3zrtmtm07IPriNQ+0b+2xLP1vGuDaoJsR2DC0H3/vo01N5cneTCikW5axrSOZyTiJMqupscJxvGxvuq218Sf/dd7HLr6ducTiJQkIQQRC0fGDQOmaNE1NKVUqkAkhXNd3vUAKsiy99Ftv4zvP9QPFBJTIjoiCgZRs76BgMCClYGbfVwCrgCsrI22Tmjy3oOtaPGYqxQP34qACJATlcs7R01vaWusz6UIopOfz3rxv/+GpZzb4vtJ1efLMMf95w9nRiJFKZo47ZuSMaS3PvbApHDZKl2qamuP4nheMbKlKlIV27sp07EhFo6aUIgg4nSk01Cfqa8syueKWLT2aJkxTCwKWknxf9aWL5YnI8IbyaMT0A5VM5jt3pVWgYjFLKWaG5wV7IkjXRSZjkxCVFWFNyu6eXLHoK+Xmck4oxETkuIGu+wCkFAcTICIKFFdWRjUplOJQ2Hj+xS133PliXUNC06RS6s57/tzUWP6d6/9F2lndiI4fVzt2dM3cC2c4RSedKX7uynurKqM33nD2zGNHhUNaOuM88NBr3/vRk76vmPmb182Z+/GpFeVh1w1eeqX9+hvmd+xIRSJGoeDGY6GvXnXKnFMn1FTHDEMo5nze27Bp9623v/D4U+tMQ6utid/83xcIKUIh497fLf35Lc98/PwjL5l71JjR1VvfSvWlC2MOq3YcT9clM3//xo+k+grRaPixRat+8oslZbFQMIjkRRsk1WlS7O7KeL4Sggp5Z+qRTZ/99HGPLHgjl3NBXBYL/faBZZu39Ph+oGna8hXb5l1z6hFTRoCLPT35yorI/Xd9evy4EZ6bLRb9srj5pS+cFotal1157x2/+tTFc2cChWzG0XVxxpy2xuHl53781my2WFkZve+OS484vMUpFgxdktQAhENuXe2ok2aOve4bD998yzMjR1QdNa1ZSpJ69PHFa045edxdt13CKpACTjE4/piRJLRsNicFBYE6fEozIAG5bXuPtx9h+ndYrswwDK2js++Y6S1jxzZks7Zl6eecOWn2KeOPmNJYV1ema1p3d/b5lzavXb9re0dq167MWXNa2ybV2rbXsTM9vD5x2MjqBQtWRqNWdXXUcfwgcEe2VOYL3kWfnL7oidf7+oojmip8X+XzdnNz9c5d6SefWnfrzz4x66Tx3d2pcMhYuarzwYdXrl3XObyhHATf8088fvQjC1a7bjD3wqmepwyDXnql/SNnTR49qtF1iiCxdt2ub/6/R3O54hGTGx3HD4WMX9/54q/veP75Fzc+9fSG3V3ZQUaZNngTB8xXzXvw9ls+dcSUZuW7RcebNKH28MkNwIxCwd3VlV23ftfdv311yXMbLEsjQolfGxsSSwresbN+lM87NcNiD9z92bbWukLBjYSNs8+YdO7Hbt2wcbeQ4oc3ffRzlxzd1+cz86iR1ZPbGs/7yGTPdaqrK5Y8s+aTn7nLKXoF2z1jTuv9d15q226iPHbyzDHzF67WpBQCSvnjx9aObKn81f8sfvb5TTt3Z1Op/Bsrt+mavHjuDKWKmi4XL1n/4MOvxcvCUhPhkDFIQSsG3ZTJ4bCxc1f6vE/e9s1//9Mry7Zlcx5DgIiZpaT62viZp0+8/zefueaLs3I5RwgqzUchS39kwRu27dbUxDs6++57YJmm676vQmHrtZXbVq/prK2Na5q48+4/27YrpSgtN6yvK9u8Jbl8Rcey19q/+/0ndu9MS00oxb6nSiUQZpQnwmAuVYc8J5g0sX7etx754jUPLHxy7arVHd09uURlNBIx+guSjGjUTFREKioikbAxeLmvDV4lZrOOHwS5vPPdmxb88rbnmhorRo2sbmttmDSx7ojJjQ318b5UQdfEvGtOm79wdS7vAKRpIpt1UqmCaWqeF5iG1pvMAYoEAfzW9pRp6p6ndE3m824u70bCOsCRiPnSy5unHf+9mmGxwyc3tk6sm9LWoOty4vi6iePrs9liyNL2nauV4nDE6OhIPvX0+vq6BDMzsxAim1X7Sh6lOAhUEKiDr4OIyHX9o2e0jBxR7fuBaWpLnt3Q0ZHatj35+JNrpSYqyyM/++EFs08Zl87YEYhZJ45x3WBA4pVu+F96YntaGfcc36cBRgrK5ZwvXDHz+mtPG1YdFdIEJAC7kLn+hkev/fJJkbD+NooUQmza3K2YmbkkkYj2L1OHJNWQgnJ55/yPHP7pi0/03ZxmRH/40wVf/cZDNcPiIUsnoi0bdz3z/KYz5kwC28xcFg/9HUUryuWdGdNabv7v813Xcxxv7bqO+QtXd/fkFj25tro6Oqz6nHzBCb+TBIL/I092XV8FXNLig4dKG2RTppTipVe2XHrRjHTGNgzvis8cUyx68xeuyuUcKcXJM8f+62XHOcUiEYjEto5US3PluwbIdYOTZ45myFw+F4+FvvL1h55bvFbGLEOTV39xlusFg8+pBjIYMDBhfN3ji9cJQUQyGHRtRBtcnqFiUXPRk+teX7VjSltjKpnVdfmNead96V9PyOYcXZeVFRHX9QsFNx4PpVKZ+Y+tmnfNqUoppfhtAc+M0sGSDn5bNrPnGaj+wGTmuRdOCwJVFg9d/aVZyWSuoyM1vCGxx1dRisG8X5tFCEqmCkQAOJ9zrrpy5rlnTDIt40/zV974/UWJRHgwMInBNmVKYdvuZf/229ff6CiviEfCZiHvapqorAjHo2ax6OqaKK+I9/Tmr/jS/e1v9ZTFQ0KY8bhVFrc0TQhBRMQMTRNCmNGoKYSp62LPRRFRNFI6biQSoSeeWud5bmV5xHX9yy49evH8f3vs4avGja7+8c+frq6KRSKGEIZhaAREo/1nM01tX6JRSoXDxp+Xtq9e01lekbAszTK0SRNrx45prK8vO8gjqH/CDunt7T3nXPCrCz829fRTJxzWUhWNmpomVMAF2+3YsfvZF978zX1Ld3SmysvDm7d0L122Md2Xd5ygqytbsD1d10xTS6YKy17bnMsVo9FQV09O00SJETzPf/nVrZalmZbRsaNv1ZrOSy+/+9qrTmlpqszn3aLjP/Xs8utvmJ/qKyxbsS0SNizL7NjRFyh+6eUtxLDC5pb23pLyUsxi4Gbk887Fl9195RUnTGkbnohbvh+Akm9u7tYG7cL9bXUxISgIVCZbtEy9qjJaVhayTM3zgnS22Nuby+acSNgIhw3b9tIZe1hVbGRLVUVFWNdkbzK/pb2nqycXCesAlVJ5XZdSlmo+GEg7wcxSCsOQ2axjhfQRjZWRiN6bLLy1rVfThGXqRccDiMGaFFIK1/UBYkAKsiytlC26XjDQS0yO6xdsNxa1wmGDmV03CAIlBr026G8uHJYMClbs+YEfKFZMRFIKXRelQMpk7Lq6si9+fubsWeNHNFcIaQLse8XN7clHF67+5W3PpTN2JGwEwdtN7H1mFi4FdRAox/WVYk2KUgSV/Ip9P1Z6q0nRm8p/4bITrvq3015euvGKL/3W0LV+9UBUuq8lNqS/0TXT3kXFphTAmib1gQUBe3ysTMY+8vCm//nl3BHN1QA6Onra3+ol0MiWyrFjaseOqZtz6vhLr7infWtPKKS/nVaZMVACKGEhBIVDxh7+3ovK3ltFe35dKY7Hrbra8pph0X3Dh5mDgAFISe+iJ0T7e9zMfRsLiahY9BqHl9/164saGhLd3X3f//HiPz22qq+vAKC8PHzh+VO/8sUTJ06ov/2Xnzz7gltdz5dC7LleKYVSyvcDIYSUVJKmnhcwoA+YZPtOiFIK3w8c1wPDMDRD1wH4vmJWnhcc6NbifWzBE4Lsonfd1ac2NJRn0vYXrn7gJ794OpstGoZmGFomY3/3+4u+feMCp+i2TRr+6YuOyqSL+5JFKlXwPBWNWoYubdvrS9uJsvD4cXWTJtRXVcYy2aJte3vybyJK9RU0TY4fUzdxfL1p6slUoTR/0bvTy0NdOCQiu+iNPmzY7FPGAfjdQyvmL1g1vKHc84LSCJFSNtSV/f+7X/6Xs9pOnNl67hmt8x9b9bMfXgCiK6/+3bbtyS9fedI5Z05qqC87+/xbE4nQ16+dPfO4UbU1cRB6unPPvvjmD29esnb9znjMCgKVL7ifveSYyy89pmVEVShs9Pbmbr7lmf+4aeFQ9JxpB2v4FIve1MObqiqjRdt5eP7r4ZDu+8EevmBmBjHzHx9bNW5cg5BiRHPllLaGcMQk0I3fPvtfLz8V8HbtTM6YNuKb181uaKjt7Nz12KLVAA6fPPy8j8w46YTRn/rsb5Yuaw8C/upVp1x/3RkAv7Wt57WV20OW9q15ZwKUThdxsJvutYPV8qMUt7RUktC6upJbt/YahvY2Dg4CFYtZD/5xxcIn1ti2N7wh4flBV1fmuGMPu3ju9Ftue/LRhau7u3N3335RQ0PV3fc9d8N/LkilCgxUlkdu+vezLzhv+s9+cP5xp/54SlvdtVfNUoH3+4dXfu3bf0qm8krxiKbKb143G0SAIz6AIVbyaBJlYYCyebdguwcSGkpxPu/YtleavIuKZ8+a8KVr/3DP/Ut9X10yd8bYMcNXrGy/et6Dvh+EwwaArp7MVfMenNRaP25s0+xTxk9ubTCM8KrV7V/52oOu6yfKQgA6OlNf+84jf7jnc/vZAeSD0yetlCppM6IDrm9Tij0v8LwAzJ6vKqti2ztSv/39slLd4rijD2Nory5/y7L05ubKRCKcSIRbmqukFMtXbPd9PuHYUW2TGpjFowvX9KXtSMT0feX7KhEPdXVnly7fChjqoPYRHbQQY0Zvbw7gRJkVj1q7Cq6Q4m3LC5g5GjVrhsXtgmuYehAoTdPeWN0hpVCBIkG1NTGC/YkLjrxk7ox9A5TBhi6lJlsn1JmGRuRv3dYrxN6JXykmQld39gNK0iU/ZMOmrsB3q6tj48fVbt3eWypv7f0lTfT25q+8fObXrj1927auL1/3oFKsAn/7jpQmBQ94OoD+7AurH1+8Phw2WPHAMmeybdd1g2ze+fa8OUO3QnWoAFJKhUP6shXbOnakm5orP/mxqfMXriop3RJVCyF8X8Vi1tlntEpJW7b2duzoMw3N95Xj+KUee98PdndlGVrHjr6f/3xJoipaUklSkOP6o0cNax5etXN3XypdYMjmxoqS1C5tOECCmFFdFcUHc61GqS60o7PvgYdXEGj2KWOvvPyEnbsytu0FAQcB5/JObzJ//VdnTxhXA6jf/eG1ouMJuXcpJgNEtHzldoJ3xpyJrZMbiahmWKymOhaNmuWJ8L23X/LYw1+eddLYP7/STsCZcybG41ah4Gqa0DSRyRarKqPTjxwBuPKg7nQiDiJDx6PWz255ZtnyraZl3XD96Tf/4IJxY2sjESMSMSdNrP+fX8y94jPHaLqx+Kl19z+4vCxmeW6wL4lEI+aiJ9du2NjZ1Fj9k++dN6K5sq/PTvUVdF278TtnT25r7OrqeviR1x9btMb37EkT63/w3X+xLD3VZ/cmCzXD4t/9zjlr1+9SAQcfQJLuN9U0YdvuJZf/5paffuKE40Z//nMnf/pT0zt3ZoiooS6um2HAf/zJNVd+5QFBJKWIRk3d0AcSTtY12ZcuXHXdg7+57eJZJ7c9s6h52Wtv2bbX1lrf2FhbKOSu+fofk8l8bzL3458//dWrZ8+9cPpR00YsW7HNsvQ5p7be9INFu7syF889IWTp+GAuZmGGYchMxn7oTys7OvsiIRGJmMOqY/GY2ZO0l6/Y+sOfPvUf31sY+IHUhGXpE8bV7ujMLFi0ujdZ0HWpFFuWvqW95/Gn1kfCsrYmNrm1fsyYGs8LFi9Ze/W8B59+bmMsZhmaePq5Tb29uRHNFSOaK9omNdXXxn70syX/+f2Fo0fVNA5PvL66Y8mzGwffnvDeNZIrhu/DMsn1OJezQyGjsjJeUx32fO7rs3t60gXbT5RZnl9a5s4FO9B1GLokolKTWb8NWHALtt/YEC8vj+kaJVP5zs60lBQOm8zK86FrSGeKiURk1MhKIvHWtt6urkw4GgKz7wcMClsSH7ROe8UIGaiIU2cPV5WR7ZLr8cg6tXqLXx4jkMjZMhomx1V1ldTdx4FCdULs6GYilgJSQJXW0weIhEVFjNo7vWhIOS4CJUxT8wPWJeeLqK+iVIalFBFL7ejyNAkpNdOU1WWcypa2LKDdKUUfKJIuXdgxk0QsTET4xClyZD1qKzB1vK7rxnGTreMnG4kopoyCH+CoidLQMGW0mDSSWuqQs1GVoPEjRE05ffYsbXSj0CRPGw+GOP9kqzxujB+hVcbZ1Hhii2iooqMnirBFo4dj+gRpmMalZ4bOOlZzXDVjopQSkw+j1ha47kHLNw7mjNibhq6BCGu2crbAjoveNDM4W1CprLIdTufg+XjjTZXOI5ND0UVfHrqE4yJb4EwBa9oZ4GSaV21Wno+uJDM4X+Th1aQYmQJnClx0ORZGX45zBQjwyjdVtsB+gFWbg3SOMwUuOBAHb6eKg8lBpY0gAwXXQ2mvnz23sX82ZwgBxRCEQEET8BU0CaVK5WM4HjQBTSLg/iWJmoTvQ9OgVP9+0nu2Ly+xsOdDKZgGAtX/ldL2Vh/ETntdg69AgPmO3bL6c3sCAElgQBMDr9xfvwdgGQOKgcDo37JcCASqf1fOPVkwDVio/bsu7fOVg9szrB3cFRg0CPeX3/H6TtuY39mdtL/jf+UrH/5XBHz4byM+BOhDgD4E6B//8b98UdELG3hDugAAAABJRU5ErkJggg=="><div><b>SmartCred Soluções Financeiras</b><span>Atendemos todo o Brasil</span><span style="color:#c9cce6">CNPJ 54.127.735/0001-00</span></div></div></header>
+<div class="bar"><i id="prog"></i></div>
+<main id="app"></main>
+<footer>SmartCred Soluções Financeiras Ltda · CNPJ 54.127.735/0001-00 · Correspondente bancário. Não pedimos senhas por aqui. A aprovação de qualquer crédito depende da análise da instituição financeira. <a href="privacidade.html" target="_blank" rel="noopener" style="color:inherit">Privacidade</a></footer>
+<script>
+{
+const WA='5538991051761';
+const ICON={
+ veic:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><g stroke="#c2a375" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30v-7l4-9h16l4 9v7z"/><path d="M12 23h24M16 30v4m16-4v4"/></g></svg>',
+ radar:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><g stroke="#c2a375" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="5"/><path d="M24 24l8-8"/></g></svg>',
+ pess:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><g stroke="#c2a375" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="15" width="26" height="18" rx="3"/><circle cx="24" cy="24" r="4"/></g></svg>',
+ giro:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><path d="M13 32h22M15 32V22m6 10V17m6 15v-9m6 9V14" stroke="#c2a375" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+ maq:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><rect x="15" y="10" width="18" height="28" rx="3" stroke="#c2a375" stroke-width="3" fill="none"/><path d="M19 16h10M19 24h2m4 0h2m-8 5h2m4 0h2" stroke="#c2a375" stroke-width="3" stroke-linecap="round"/></svg>',
+ cons:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><path d="M12 30a12 12 0 0 1 24 0" stroke="#c2a375" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 30l6-7" stroke="#c2a375" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="30" r="2.5" fill="#c2a375"/></svg>',
+ cnsr:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><path d="M12 24l12-10 12 10M16 21v13h16V21" stroke="#c2a375" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M22 34v-7h4v7" stroke="#c2a375" stroke-width="3" fill="none"/></svg>',
+ rat:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><path d="M13 34l7-8 5 4 10-12" stroke="#c2a375" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 18h6v6" stroke="#c2a375" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ qry:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><circle cx="22" cy="22" r="8" stroke="#c2a375" stroke-width="3" fill="none"/><path d="M28 28l7 7" stroke="#c2a375" stroke-width="3" stroke-linecap="round"/></svg>',
+ cslt:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><circle cx="24" cy="21" r="9" stroke="#c2a375" stroke-width="3" fill="none"/><path d="M20 34h8M21 38h6" stroke="#c2a375" stroke-width="3" stroke-linecap="round"/></svg>',
+ out:'<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1a2372"/><path d="M14 16h20v13H22l-6 5v-5h-2z" stroke="#c2a375" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>'};
+const SERV=[
+ {id:'giro',n:'Capital de giro BDMG',d:'Crédito para o caixa da sua empresa em Minas Gerais',q:[
+  {k:'mg',t:'A sua empresa tem sede em Minas Gerais?',o:['Sim','Não'],warn:{'Não':'O BDMG atende empresas sediadas em Minas Gerais. Mesmo assim, continue: temos outras linhas de capital de giro para avaliar com você.'}},
+  {k:'fat',t:'A empresa tem faturamento fiscal (com notas emitidas) nos últimos 12 meses?',o:['Sim, 12 meses ou mais','Sim, menos de 12 meses','Não']},
+  {k:'mei',t:'A empresa está enquadrada como MEI?',o:['Não','Sim, sou MEI'],warn:{'Sim, sou MEI':'O BDMG não atende MEI. Continue mesmo assim: vamos indicar outras opções de crédito para o seu caso.'}},
+  {k:'fatv',t:'Qual foi o faturamento aproximado nos últimos 12 meses?',o:['Até R$ 360 mil','De R$ 360 mil a R$ 1 milhão','De R$ 1 a 4,8 milhões','Acima de R$ 4,8 milhões','Prefiro não informar']},
+  {k:'aut',t:'Você aceita autorizar o BDMG a consultar o faturamento e os dados cadastrais da empresa?',h:'A autorização é dada depois, no próprio processo do banco. Sem ela, a análise não pode ser feita.',o:['Sim, autorizo','Quero entender melhor antes']},
+  {k:'val',t:'Qual valor de capital de giro você procura?',o:['Até R$ 50 mil','De R$ 50 a 100 mil','De R$ 100 a 300 mil','De R$ 300 mil a R$ 1 milhão','Acima de R$ 1 milhão']},
+  {k:'empresa',t:'Dados da empresa',h:'Usamos estes dados só para preparar a análise com o BDMG.',fields:[{k:'razao',l:'Razão social',ph:'Ex.: Mercado Bom Preço Ltda'},{k:'cnpj',l:'CNPJ',ph:'00.000.000/0000-00',cnpj:1},{k:'cidade',l:'Cidade da sede',ph:'Ex.: Espinosa'}]}]},
+ {id:'radar',n:'Radar de Crédito',d:'Acompanhamento do CNPJ da sua empresa',q:[
+  {k:'socios',t:'Quantos sócios a empresa tem?',o:['1 sócio','2 sócios','3 ou mais']},
+  {k:'motr',t:'O que você quer resolver primeiro?',o:['Entender por que o banco nega crédito','Preparar a empresa para pedir crédito','Acompanhar dívidas e restrições','Outro motivo']},
+  {k:'cidr',t:'Qual é a cidade da empresa?',input:'Ex.: Espinosa - MG'}]},
+ {id:'pess',n:'Crédito pessoal',d:'Até R$ 3 mil, com simulação gratuita',q:[
+  {k:'val',t:'Qual valor você procura?',o:['Até R$ 1 mil','De R$ 1 a 2 mil','De R$ 2 a 3 mil','Mais de R$ 3 mil'],warn:{'Mais de R$ 3 mil':'Esta linha vai até R$ 3 mil. Continue mesmo assim: o especialista vai avaliar outras opções com você.'}},
+  {k:'restp',t:'Você tem restrição no nome hoje?',o:['Não','Sim','Não sei'],warn:{'Sim':'Esta linha não atende quem tem restrição no nome hoje. Se você é aposentado ou pensionista do INSS, volte e escolha Empréstimo consignado.'}},
+  {k:'uso',t:'Para que vai usar o dinheiro?',o:['Uma emergência','Trocar uma dívida mais cara','Outro']}]},
+ {id:'veic',n:'Veículos',d:'Comprar um veículo ou usar o carro quitado como garantia',q:[
+  {k:'tipov',t:'O que você quer fazer?',o:['Usar meu carro quitado como garantia','Comprar um veículo']},
+  {k:'quit',t:'O carro está quitado?',o:['Sim','Não'],when:a=>a.tipov==='Usar meu carro quitado como garantia',warn:{'Não':'Para usar o carro como garantia, ele precisa estar quitado. Continue mesmo assim: o especialista vai avaliar outras opções.'}},
+  {k:'anov',t:'O carro tem até 19 anos de fabricação?',o:['Sim','Não'],when:a=>a.tipov==='Usar meu carro quitado como garantia',warn:{'Não':'Esta linha aceita carros com até 19 anos de fabricação. Continue mesmo assim: o especialista vai avaliar outras opções.'}},
+  {k:'restv',t:'Você tem restrição no nome hoje?',o:['Não','Sim','Não sei'],warn:{'Sim':'Esta linha não atende quem tem restrição no nome hoje. Se você é aposentado ou pensionista do INSS, volte e escolha Empréstimo consignado.'}},
+  {k:'valv',t:'Qual é o valor aproximado do veículo?',input:'R$ 0',money:1}]},
+ {id:'maq',n:'Maquininha de cartão',d:'Ton ou Parcele Já, com taxa que cabe no seu negócio',q:[
+  {k:'ramo',t:'Qual é o seu tipo de negócio?',o:['Comércio (loja, mercado)','Alimentação','Serviços ou profissional autônomo','Saúde ou beleza','Outro']},
+  {k:'atual',t:'Qual maquininha você usa hoje?',h:'Se ainda não usa nenhuma, é só escrever "nenhuma".',input:'Escreva o nome da maquininha'},
+  {k:'vol',t:'Quanto você vende por mês no cartão?',o:['Até R$ 5 mil','De R$ 5 a 20 mil','De R$ 20 a 50 mil','Acima de R$ 50 mil','Ainda não vendo no cartão']},
+  {k:'parc',t:'Quanto das vendas é parcelado?',o:['Quase nada','Até metade','Mais da metade','Não sei']},
+  {k:'ant',t:'Você costuma antecipar o dinheiro das vendas?',o:['Sim, sempre','Às vezes','Não']},
+  {k:'loja',t:'Dados da sua loja',h:'Se a loja tiver CNPJ, informe. Se não tiver, deixe o campo em branco.',fields:[{k:'nomeloja',l:'Nome da loja'+'',ph:'Ex.: Lanchonete da Praça'},{k:'cnpjloja',l:'CNPJ (se tiver)',sl:'CNPJ',ph:'00.000.000/0000-00',cnpj:1,opt:1}]}]},
+ {id:'cons',n:'Empréstimo consignado',d:'Parcela descontada do benefício ou salário',q:[
+  {k:'perfil',t:'Qual é o seu vínculo?',o:['Aposentado ou pensionista do INSS','Servidor público','Militar','Trabalhador CLT (empresa privada)']},
+  {k:'tem',t:'Você já tem algum consignado hoje?',o:['Não, seria o primeiro','Sim, quero diminuir a parcela (portabilidade)','Sim, quero pegar um valor a mais','Não sei']},
+  {k:'val',t:'Qual valor você procura, mais ou menos?',o:['Até R$ 5 mil','De R$ 5 a 20 mil','De R$ 20 a 50 mil','Acima de R$ 50 mil','Quero saber quanto consigo']},
+  {k:'uso',t:'Para que vai usar o dinheiro?',o:['Quitar dívidas mais caras','Reforma ou compra','Ajudar a família','Outro']},
+  {k:'doc',t:'Como prefere informar o seu CPF?',h:'O CPF é necessário para simular o consignado, mas não deve ser enviado pelo WhatsApp. Escolha como prefere informar depois.',o:['Na loja, em Espinosa','Por e-mail','Quero orientação do especialista']}]},
+ {id:'cnsr',n:'Consórcio',d:'Imóvel, veículo ou serviços, sem juros',q:[
+  {k:'bem',t:'O consórcio é para quê?',o:['Imóvel','Carro','Moto','Caminhão ou máquina','Reforma ou serviços']},
+  {k:'val',t:'Qual o valor do bem que você quer?',o:['Até R$ 50 mil','De R$ 50 a 150 mil','De R$ 150 a 400 mil','Acima de R$ 400 mil']},
+  {k:'parc',t:'Quanto cabe por mês no seu orçamento?',o:['Até R$ 500','De R$ 500 a 1.500','De R$ 1.500 a 3.000','Acima de R$ 3.000']},
+  {k:'lance',t:'Você tem algum valor guardado para dar de lance?',o:['Sim','Não','Talvez, com o 13º salário']},
+  {k:'lanceval',t:'Qual valor você tem para o lance?',h:'Pode ser um valor aproximado.',input:'R$ 0',money:1,when:a=>a.lance==='Sim'||a.lance==='Talvez, com o 13º salário'},
+  {k:'prazo',t:'Quando você gostaria de ter o bem?',o:['O quanto antes','Em até 1 ano','Sem pressa, quero planejar']}]},
+ {id:'rat',n:'Atualização de rating bancário',d:'Entenda por que o banco nega crédito e melhore a sua nota',q:[
+  {k:'para',t:'O rating que você quer atualizar é de quem?',o:['Meu, pessoa física (CPF)','Da minha empresa (CNPJ)','Dos dois']},
+  {k:'rorig',t:'De onde vem a sua renda?',h:'Marque todas as que você tem e toque em Continuar.',multi:1,o:['Salário com carteira assinada (CLT)','Servidor público','Aposentadoria ou pensão do INSS','Pró-labore (sócio ou empresário)','Distribuição de lucros da empresa','Profissional liberal ou autônomo','MEI','Produtor rural','Aluguéis','Investimentos ou previdência privada','Pensão alimentícia','Renda informal, sem comprovação']},
+  {k:'rval',t:'Qual é a sua renda total por mês, somando todas as fontes?',o:['Até R$ 3 mil','De R$ 3 a 6 mil','De R$ 6 a 10 mil','De R$ 10 a 20 mil','Acima de R$ 20 mil']},
+  {k:'acont',t:'Quando você pede crédito, o que costuma acontecer?',o:['Negam sem explicar o motivo','Aprovam só um limite baixo','Tenho score alto e mesmo assim negam','Quitei dívidas e nada mudou','Ainda não pedi']},
+  {k:'neg',t:'O nome está negativado hoje?',o:['Sim','Não','Não sei']},
+  {k:'atraso',t:'Tem alguma dívida em atraso com banco, mesmo sem estar negativado?',o:['Sim','Não','Não sei']},
+  {k:'regis',t:'Você já consultou o Registrato, do Banco Central?',o:['Sim, recentemente','Sim, há mais de 6 meses','Não','Não sei o que é']},
+  {k:'conhece',t:'Você conhece a sua nota de rating bancário?',h:'O rating é a nota que os bancos dão ao seu perfil, em letras de AA a H. Não é o mesmo que o score do Serasa.',o:['Sim, sei qual é a minha nota','Só conheço o score (de 0 a 1000)','Não conheço']},
+  {k:'nota',t:'Qual é a sua nota de rating hoje?',o:['AA','A','B','C','D','E','F','G','H','Não lembro','Não sei, nunca consultei'],when:a=>a.conhece==='Sim, sei qual é a minha nota'},
+  {k:'banco',t:'Com qual banco você mais se relaciona hoje?',input:'Ex.: Banco do Brasil, Caixa, Sicoob'},
+  {k:'obj',t:'O que você quer conseguir depois de atualizar o rating?',o:['Financiar imóvel','Financiar veículo','Capital de giro para a empresa','Aumentar limite do cartão ou conta','Outro objetivo']},
+  {k:'docpf',t:'Como prefere informar o seu CPF?',h:'O CPF é necessário para a análise do seu rating, mas não deve ser enviado pelo WhatsApp. Escolha como prefere informar depois.',o:['Na loja, em Espinosa','Por e-mail','Quero orientação do especialista'],when:a=>a.para!=='Da minha empresa (CNPJ)'},
+  {k:'docpj',t:'Dados da empresa',h:'Usados só para a análise do rating da empresa.',fields:[{k:'razaorat',l:'Razão social',ph:'Ex.: Mercado Bom Preço Ltda'},{k:'cnpjrat',l:'CNPJ',sl:'CNPJ da empresa',ph:'00.000.000/0000-00',cnpj:1}],when:a=>a.para&&a.para!=='Meu, pessoa física (CPF)'}]},
+ {id:'qry',n:'Consultas de crédito',d:'Serasa, SPC, Boa Vista, Banco Central, rating, CADIN e processos',q:[
+  {k:'quais',t:'Quais consultas você precisa?',h:'Marque todas as que quiser e toque em Continuar.',multi:1,o:['Serasa com Score (R$ 24,90)','Relatório Avançado: SPC, Serasa e Boa Vista (R$ 29,90)','Banco Central - SCR (R$ 59,90)','Consulta de Rating (R$ 79,90)','CADIN (R$ 19,90)','Processos Judiciais (R$ 39,90)','Auditoria Financeira (R$ 129,90)','Outra consulta']},
+  {k:'outraq',t:'Qual outra consulta você precisa?',input:'Escreva o nome da consulta',when:a=>(a.quais||[]).includes('Outra consulta')},
+  {k:'paraq',t:'A consulta é de quem?',h:'O CPF e o CNPJ são informados depois, em formulário próprio. Não envie esses números pelo WhatsApp.',o:['Do meu CPF','Do CNPJ da minha empresa','Dos dois']},
+  {k:'motq',t:'Por que você quer fazer a consulta?',o:['Tive crédito negado e quero saber o motivo','Vou pedir financiamento ou empréstimo','Quero conferir se há dívidas ou restrições','Quero organizar as minhas dívidas','Outro motivo']}]},
+ {id:'cslt',n:'Consultoria financeira',d:'Orientação para a sua empresa ou para as suas finanças',q:[
+  {k:'para',t:'A consultoria é para quem?',o:['Para a minha empresa','Para mim (pessoa física)','Para os dois']},
+  {k:'plano',t:'Qual plano você quer?',o:['Express: 15 min, R$ 39,90','Estratégica: 30 min, R$ 97,00','Completa: 60 min, R$ 197,00','Quero ajuda para escolher']},
+  {k:'tema',t:'Em que você precisa de ajuda?',o:['Organizar dívidas e renegociar','Reduzir taxas e custos bancários','Preparar a empresa para pedir crédito','Planejar a compra de imóvel ou veículo','Organizar o fluxo de caixa da empresa','Outro tema']},
+  {k:'sit',t:'Conte em poucas palavras a sua situação',h:'Isso ajuda o especialista a chegar preparado.',input:'Ex.: tenho 3 empréstimos e quero juntar em um só'},
+  {k:'fmt',t:'Como prefere ser atendido?',o:['Presencial em Espinosa','Por videochamada','Pelo WhatsApp']},
+  {k:'per',t:'Qual o melhor horário para conversar?',h:'O atendimento acontece a partir de 7 dias da contratação. O especialista confirma a data.',o:['Quarta, 14h','Quarta, 15h','Quinta, 14h','Quinta, 15h']}]},
+ {id:'out',n:'Outro assunto',d:'Imóvel, seguros ou dúvidas',q:[
+  {k:'msg',t:'Conte em poucas palavras o que você precisa',input:'Ex.: quero financiar um imóvel'}]}];
+const SN=Object.fromEntries(SERV.map(s=>[s.id,s]));
+const P=new URLSearchParams(location.search);
+const ORIG=(P.get('utm_source')||P.get('origem')||'').slice(0,30);
+// Pixel só com o aceite dado no site; mede apenas o envio, sem as respostas.
+let aceite;try{aceite=localStorage.getItem('sc_metrics')}catch(e){}
+if(aceite==='yes'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('set','autoConfig',false,'1299286997704344');fbq('init','1299286997704344');}
+const app=document.getElementById('app'),prog=document.getElementById('prog');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={svc:null,i:0,a:{},nome:'',tel:'',ok:false};
+try{const z=JSON.parse(sessionStorage.getItem('sc-at')||'null');if(z&&z.svc&&SN[z.svc])S=z}catch(e){}
+const save=()=>{try{sessionStorage.setItem('sc-at',JSON.stringify(S))}catch(e){}};
+const QS=()=>SN[S.svc].q.filter(q=>!q.when||q.when(S.a));
+function total(){return S.svc?QS().length+2:1}
+function setProg(n){prog.style.width=Math.min(100,n/total()*100)+'%'}
+const title=()=>{const h=app.querySelector('h1,h2');h.tabIndex=-1;h.focus()};
+function home(){
+ setProg(0);
+ app.innerHTML=`<h1>Como podemos ajudar você hoje?</h1><p class="lead">Escolha o serviço, responda algumas perguntas rápidas e fale com um especialista pelo WhatsApp. Leva cerca de 1 minuto.</p>
+ <div class="svc">${SERV.map(s=>`<button type="button" data-s="${s.id}">${ICON[s.id]}<b>${s.n}</b><small>${s.d}</small></button>`).join('')}</div>`;
+}
+function question(){
+ const s=SN[S.svc],q=QS()[S.i],v=S.a[q.k];
+ setProg(S.i+1);
+ const warn=q.warn&&q.warn[v]?`<div class="note" tabindex="-1">${esc(q.warn[v])}</div>`:'';
+ app.innerHTML=`<div class="step">${esc(s.n)} · ${S.i+1} de ${QS().length}</div><h2>${esc(q.t)}</h2>${q.h?`<p class="help">${esc(q.h)}</p>`:''}
+ ${q.fields?q.fields.map(f=>`<label class="f" for="f_${f.k}">${esc(f.l)}</label><input type="text" id="f_${f.k}" data-f="${f.k}" maxlength="120" ${f.cnpj||f.cpf?'inputmode="numeric"':''} placeholder="${esc(f.ph)}" value="${esc(S.a[f.k]||'')}">`).join('')+'<div class="err" id="err" role="alert"></div>':q.input?`<input type="text" id="txt" maxlength="160" ${q.money?'inputmode="numeric"':''} placeholder="${esc(q.input)}" value="${esc(v||'')}" aria-label="${esc(q.t)}"><div class="err" id="err" role="alert"></div>`:`<div class="opts" role="group">${q.o.map(o=>`<button type="button" class="opt" data-o="${esc(o)}" aria-pressed="${q.multi?(Array.isArray(v)&&v.includes(o)):v===o}">${esc(o)}</button>`).join('')}</div>${q.multi?'<div class="err" id="err" role="alert"></div>':''}`}
+ ${warn}
+ <div class="nav"><button type="button" class="btn ghost" data-back>Voltar</button>${q.input||q.fields||q.multi||warn?`<button type="button" class="btn" data-next>Continuar</button>`:''}</div>`;
+ const t=document.getElementById('txt')||app.querySelector('[data-f]');if(t)t.focus();else if(warn)app.querySelector('.note').focus();else title();
+}
+function contact(){
+ setProg(total()-1);
+ app.innerHTML=`<div class="step">Quase lá</div><h2>Para quem o especialista deve responder?</h2><p class="lead">Seus dados vão apenas para o atendimento da SmartCred.</p>
+ <label class="f" for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" maxlength="80" value="${esc(S.nome)}">
+ <label class="f" for="tel">Seu WhatsApp com DDD</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(38) 99999-9999" value="${esc(S.tel)}">
+ <label class="chk"><input type="checkbox" id="ok" ${S.ok?'checked':''}><span>Concordo em ser contatado pela SmartCred pelo WhatsApp sobre este atendimento.</span></label>
+ <div class="err" id="err" role="alert"></div>
+ <div class="nav"><button type="button" class="btn ghost" data-back>Voltar</button><button type="button" class="btn" data-go>Ver resumo</button></div>`;
+ document.getElementById('nome').focus();
+}
+function rows(s){const r=[];for(const q of QS()){if(q.fields){for(const f of q.fields)if(S.a[f.k])r.push([f.sl||f.l,S.a[f.k]])}else if(S.a[q.k]&&!(Array.isArray(S.a[q.k])&&!S.a[q.k].length))r.push([q.t.replace(/\?$/,''),Array.isArray(S.a[q.k])?S.a[q.k].join(', '):S.a[q.k]])}return r}
+function cnpjOk(v){const d=v.replace(/\D/g,'');if(d.length!==14||/^(\d)\1+$/.test(d))return false;const c=n=>{let s=0,w=n-7;for(let i=0;i<n;i++){s+=+d[i]*w--;if(w<2)w=9}const r=s%11;return r<2?0:11-r};return c(12)==+d[12]&&c(13)==+d[13]}
+function cpfOk(v){const d=v.replace(/\D/g,'');if(d.length!==11||/^(\d)\1+$/.test(d))return false;const c=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=s*10%11;return r===10?0:r};return c(9)==+d[9]&&c(10)==+d[10]}
+const fmtCpf=v=>v.replace(/\D/g,'').slice(0,11).replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+const fmtCnpj=v=>{const d=v.replace(/\D/g,'').slice(0,14);return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2')};
+function msg(){
+ const s=SN[S.svc];
+ const L=[`Olá, Gleisomar! Vim pelo atendimento da SmartCred.`,``,`*Serviço:* ${s.n}`,`*Nome:* ${S.nome}`,`*WhatsApp:* ${S.tel}`];
+ for(const [l,v] of rows(s))L.push(`*${l}:* ${v}`);
+ if(ORIG)L.push(`*Origem:* ${ORIG}`);
+ return L.join('\n');
+}
+function done(){
+ setProg(total());
+ const s=SN[S.svc];
+ const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg());
+ let extra='';
+ if(S.svc==='giro'){const f=[];if(S.a.mg==='Não')f.push('sede fora de MG');if(S.a.mei==='Sim, sou MEI')f.push('MEI');if(S.a.fat==='Não')f.push('sem faturamento fiscal');
+  extra=f.length?`<div class="note">Pelo que você respondeu (${esc(f.join(', '))}), o BDMG pode não ser a linha indicada. O especialista vai apresentar alternativas.</div>`:`<div class="note">Pelas suas respostas, a sua empresa tem o perfil básico para a análise do BDMG. O próximo passo é a conversa com o especialista.</div>`}
+ app.innerHTML=`<div class="step">Resumo</div><h2>Tudo pronto, ${esc(S.nome.split(' ')[0])}.</h2><p class="lead">Toque no botão para enviar o resumo ao especialista pelo WhatsApp.</p>
+ ${extra}
+ <div class="sum"><div><span>Serviço</span><b>${esc(s.n)}</b></div>${rows(s).map(([l,v])=>`<div><span>${esc(l)}</span><b${/^(CNPJ|CPF)/.test(l)?' style="white-space:nowrap"':''}>${esc(v)}</b></div>`).join('')}</div>
+ <div class="nav"><a class="btn wa" href="${esc(url)}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>
+ <p class="alt">Se o WhatsApp não abrir, chame no <span style="white-space:nowrap">(38) 99105-1761</span>.</p>
+ <div class="nav"><button type="button" class="btn ghost" data-back>Corrigir respostas</button><button type="button" class="btn ghost" data-reset>Começar de novo</button></div>`;
+ title();
+}
+function render(){save();if(!S.svc)return home();const n=QS().length;if(S.i<n)return question();if(S.i===n)return contact();done()}
+function next(){S.i++;render();window.scrollTo(0,0)}
+app.addEventListener('click',e=>{
+ if(e.target.closest('.btn.wa')&&window.fbq)fbq('track','Lead',{content_name:SN[S.svc].n});
+ const sv=e.target.closest('[data-s]');if(sv){S={svc:sv.dataset.s,i:0,a:{},nome:S.nome,tel:S.tel,ok:S.ok};render();return}
+ const op=e.target.closest('[data-o]');if(op){const q=QS()[S.i];if(q.multi){const a=Array.isArray(S.a[q.k])?S.a[q.k]:[];const o=op.dataset.o;S.a[q.k]=a.includes(o)?a.filter(x=>x!==o):[...a,o];const y=scrollY;render();[...app.querySelectorAll('[data-o]')].find(b=>b.dataset.o===o).focus();scrollTo(0,y);return}S.a[q.k]=op.dataset.o;if(q.warn&&q.warn[op.dataset.o]){render();return}next();return}
+ if(e.target.closest('[data-back]')){if(S.i===0){S.svc=null}else S.i--;render();return}
+ if(e.target.closest('[data-next]')){const q=QS()[S.i];
+  if(q.multi){if(!(S.a[q.k]||[]).length){document.getElementById('err').textContent='Marque pelo menos uma opção.';return}next();return}
+  if(q.fields){const err=document.getElementById('err');for(const f of q.fields){const v=document.getElementById('f_'+f.k).value.trim();if(!v){if(f.opt){delete S.a[f.k];continue}err.textContent='Preencha: '+f.l+'.';return}if(f.cnpj&&!cnpjOk(v)){err.textContent='Confira o CNPJ: os números não conferem.';return}if(f.cpf&&!cpfOk(v)){err.textContent='Confira o CPF: os números não conferem.';return}S.a[f.k]=f.cnpj?fmtCnpj(v):f.cpf?fmtCpf(v):v}next();return}const t=document.getElementById('txt');if(t){const v=t.value.trim();if(!v){document.getElementById('err').textContent='Escreva uma resposta para continuar.';return}S.a[q.k]=v}next();return}
+ if(e.target.closest('[data-go]')){const nome=document.getElementById('nome').value.trim(),tel=document.getElementById('tel').value.trim(),ok=document.getElementById('ok').checked;const d=tel.replace(/\D/g,'');const err=document.getElementById('err');
+  S.nome=nome;S.tel=tel;S.ok=ok;
+  if(nome.length<2){err.textContent='Informe o seu nome.';return}
+  if(d.length<10||d.length>13){err.textContent='Informe o WhatsApp com DDD, por exemplo (38) 99999-9999.';return}
+  if(!ok){err.textContent='Marque a autorização de contato para continuar.';return}
+  next();return}
+ if(e.target.closest('[data-reset]')){S={svc:null,i:0,a:{},nome:'',tel:'',ok:false};render()}
+});
+app.addEventListener('input',e=>{if(e.target.id==='txt'&&QS()[S.i]?.money){const d=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,10);e.target.value=d?'R$ '+(+d).toLocaleString('pt-BR'):''}
+ const fk=e.target.dataset&&e.target.dataset.f;if(/^cnpj/.test(fk||''))e.target.value=fmtCnpj(e.target.value);if(/^cpf/.test(fk||''))e.target.value=fmtCpf(e.target.value)});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='txt'){e.preventDefault();app.querySelector('[data-next]')?.click()}});
+render();
+}
+</script>
+</body></html>
