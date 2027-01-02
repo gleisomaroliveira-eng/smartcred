@@ -76,7 +76,7 @@ const SERV=[
  {id:'giro',n:'Capital de giro BDMG',d:'Crédito para o caixa da sua empresa em Minas Gerais',q:[
   {k:'mg',t:'A sua empresa tem sede em Minas Gerais?',o:['Sim','Não'],warn:{'Não':'O BDMG atende empresas sediadas em Minas Gerais. Mesmo assim, continue: temos outras linhas de capital de giro para avaliar com você.'}},
   {k:'fat',t:'A empresa tem faturamento fiscal (com notas emitidas) nos últimos 12 meses?',o:['Sim, 12 meses ou mais','Sim, menos de 12 meses','Não']},
-  {k:'mei',t:'A empresa está enquadrada como MEI?',o:['Não','Sim, sou MEI'],warn:{'Sim, sou MEI':'O BDMG não atende MEI. Continue mesmo assim: vamos indicar outras opções de crédito para o seu caso.'}},
+  {k:'mei',t:'A empresa está enquadrada como MEI?',o:['Não','Sim, sou MEI'],warn:{'Sim, sou MEI':'A SmartCred não atende MEI nessa modalidade BDMG. Continue se desejar orientação sobre outras opções de crédito.'}},
   {k:'fatv',t:'Qual foi o faturamento aproximado nos últimos 12 meses?',o:['Até R$ 360 mil','De R$ 360 mil a R$ 1 milhão','De R$ 1 a 4,8 milhões','Acima de R$ 4,8 milhões','Prefiro não informar']},
   {k:'aut',t:'Você aceita autorizar o BDMG a consultar o faturamento e os dados cadastrais da empresa?',h:'A autorização é dada depois, no próprio processo do banco. Sem ela, a análise não pode ser feita.',o:['Sim, autorizo','Quero entender melhor antes']},
   {k:'val',t:'Qual valor de capital de giro você procura?',o:['Até R$ 50 mil','De R$ 50 a 100 mil','De R$ 100 a 300 mil','De R$ 300 mil a R$ 1 milhão','Acima de R$ 1 milhão']},
@@ -115,7 +115,7 @@ const SERV=[
   {k:'lance',t:'Você tem algum valor guardado para dar de lance?',o:['Sim','Não','Talvez, com o 13º salário']},
   {k:'lanceval',t:'Qual valor você tem para o lance?',h:'Pode ser um valor aproximado.',input:'R$ 0',money:1,when:a=>a.lance==='Sim'||a.lance==='Talvez, com o 13º salário'},
   {k:'prazo',t:'Quando você gostaria de ter o bem?',o:['O quanto antes','Em até 1 ano','Sem pressa, quero planejar']}]},
- {id:'rat',n:'Atualização de rating bancário',d:'Entenda por que o banco nega crédito e melhore a sua nota',q:[
+ {id:'rat',n:'Atualização de rating bancário',d:'Entenda os fatores de análise e receba orientação cadastral',q:[
   {k:'para',t:'O rating que você quer atualizar é de quem?',o:['Meu, pessoa física (CPF)','Da minha empresa (CNPJ)','Dos dois']},
   {k:'rorig',t:'De onde vem a sua renda?',h:'Marque todas as que você tem e toque em Continuar.',multi:1,o:['Salário com carteira assinada (CLT)','Servidor público','Aposentadoria ou pensão do INSS','Pró-labore (sócio ou empresário)','Distribuição de lucros da empresa','Profissional liberal ou autônomo','MEI','Produtor rural','Aluguéis','Investimentos ou previdência privada','Pensão alimentícia','Renda informal, sem comprovação']},
   {k:'rval',t:'Qual é a sua renda total por mês, somando todas as fontes?',o:['Até R$ 3 mil','De R$ 3 a 6 mil','De R$ 6 a 10 mil','De R$ 10 a 20 mil','Acima de R$ 20 mil']},
@@ -123,7 +123,7 @@ const SERV=[
   {k:'neg',t:'O nome está negativado hoje?',o:['Sim','Não','Não sei']},
   {k:'atraso',t:'Tem alguma dívida em atraso com banco, mesmo sem estar negativado?',o:['Sim','Não','Não sei']},
   {k:'regis',t:'Você já consultou o Registrato, do Banco Central?',o:['Sim, recentemente','Sim, há mais de 6 meses','Não','Não sei o que é']},
-  {k:'conhece',t:'Você conhece a sua nota de rating bancário?',h:'O rating é a nota que os bancos dão ao seu perfil, em letras de AA a H. Não é o mesmo que o score do Serasa.',o:['Sim, sei qual é a minha nota','Só conheço o score (de 0 a 1000)','Não conheço']},
+  {k:'conhece',t:'Você conhece a sua nota de rating bancário?',h:'O rating é uma classificação de risco. A escala varia conforme a instituição e não é o mesmo que o score do Serasa.',o:['Sim, sei qual é a minha nota','Só conheço o score (de 0 a 1000)','Não conheço']},
   {k:'nota',t:'Qual é a sua nota de rating hoje?',o:['AA','A','B','C','D','E','F','G','H','Não lembro','Não sei, nunca consultei'],when:a=>a.conhece==='Sim, sei qual é a minha nota'},
   {k:'banco',t:'Com qual banco você mais se relaciona hoje?',input:'Ex.: Banco do Brasil, Caixa, Sicoob'},
   {k:'obj',t:'O que você quer conseguir depois de atualizar o rating?',o:['Financiar imóvel','Financiar veículo','Capital de giro para a empresa','Aumentar limite do cartão ou conta','Outro objetivo']},
@@ -141,6 +141,8 @@ const SERV=[
   {k:'sit',t:'Conte em poucas palavras a sua situação',h:'Isso ajuda o especialista a chegar preparado.',input:'Ex.: tenho 3 empréstimos e quero juntar em um só'},
   {k:'fmt',t:'Como prefere ser atendido?',o:['Presencial em Espinosa','Por videochamada','Pelo WhatsApp']},
   {k:'per',t:'Qual o melhor horário para conversar?',h:'O atendimento acontece a partir de 7 dias da contratação. O especialista confirma a data.',o:['Quarta, 14h','Quarta, 15h','Quinta, 14h','Quinta, 15h']}]},
+ {id:'limpa',n:'Limpa Nome',d:'Entenda o procedimento e confirme as condições',q:[{k:'perfil',t:'Você deseja atendimento para CPF ou CNPJ?',o:['CPF','CNPJ']}]},
+ {id:'academy',n:'SmartCred Academy',d:'Método R5: 20 aulas e e-book, R$ 67,00',q:[{k:'obj',t:'O que você deseja?',o:['Receber o link de compra','Tirar dúvidas sobre o curso']}]},
  {id:'out',n:'Outro assunto',d:'Imóvel, seguros ou dúvidas',q:[
   {k:'msg',t:'Conte em poucas palavras o que você precisa',input:'Ex.: quero financiar um imóvel'}]}];
 const SN=Object.fromEntries(SERV.map(s=>[s.id,s]));
@@ -154,6 +156,7 @@ const app=document.getElementById('app'),prog=document.getElementById('prog');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={svc:null,i:0,a:{},nome:'',tel:'',ok:false};
 try{const z=JSON.parse(sessionStorage.getItem('sc-at')||'null');if(z&&z.svc&&SN[z.svc])S=z}catch(e){}
+const preselect=P.get('produto');if(preselect&&SN[preselect]&&S.svc!==preselect)S={svc:preselect,i:0,a:{},nome:'',tel:'',ok:false};
 const save=()=>{try{sessionStorage.setItem('sc-at',JSON.stringify(S))}catch(e){}};
 const QS=()=>SN[S.svc].q.filter(q=>!q.when||q.when(S.a));
 function total(){return S.svc?QS().length+2:1}
@@ -162,7 +165,7 @@ const title=()=>{const h=app.querySelector('h1,h2');h.tabIndex=-1;h.focus()};
 function home(){
  setProg(0);
  app.innerHTML=`<h1>Como podemos ajudar você hoje?</h1><p class="lead">Escolha o serviço, responda algumas perguntas rápidas e fale com um especialista pelo WhatsApp. Leva cerca de 1 minuto.</p>
- <div class="svc">${SERV.map(s=>`<button type="button" data-s="${s.id}">${ICON[s.id]}<b>${s.n}</b><small>${s.d}</small></button>`).join('')}</div>`;
+ <div class="svc">${SERV.map(s=>`<button type="button" data-s="${s.id}">${ICON[s.id]||ICON.out}<b>${s.n}</b><small>${s.d}</small></button>`).join('')}</div>`;
 }
 function question(){
  const s=SN[S.svc],q=QS()[S.i],v=S.a[q.k];
