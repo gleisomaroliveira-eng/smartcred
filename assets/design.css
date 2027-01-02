@@ -168,3 +168,6 @@ ol.steps{list-style:none}.steps.five{grid-template-columns:repeat(5,1fr)}.np-her
 .page-hero a:focus-visible,.cta a:focus-visible,.wa-bar a:focus-visible{outline-color:#fff}
 .sim-note{font-size:15px}
 @media(max-width:640px){.art-c .who{display:none}}
+
+/* Revisão 01/01/2027: novas páginas e navegação */
+.sc-service-summary{background:#fff;color:#123e70;border:1px solid #e3e8ef;border-radius:20px;padding:36px;box-shadow:0 15px 40px #123e7014;display:grid;gap:12px;align-content:center;min-width:0}.sc-service-summary span{font-size:.82rem;font-weight:800;letter-spacing:.09em;color:#17654d}.sc-service-summary strong{font-family:Manrope,Inter,sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.15}.sc-service-summary p{color:#46576a;margin:0}.sc-drop-list.sc-cols{max-height:calc(100vh - 100px);overflow-y:auto}.product .p-ico{font-weight:800}.sc-service-summary a{color:#17654d}@media(max-width:640px){.sc-service-summary{padding:24px}.sc-service-summary strong{font-size:2rem}}
